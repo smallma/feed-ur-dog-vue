@@ -17,7 +17,6 @@
 </template>
 
 <script>
-  import Vue from 'vue';
   import { mapMutations } from 'vuex';
 
   export default {

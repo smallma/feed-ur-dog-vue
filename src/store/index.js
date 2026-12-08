@@ -1,10 +1,8 @@
-import Vue from 'vue';
-import Vuex from 'vuex';
-Vue.use(Vuex);
+import { createStore } from 'vuex';
 
 import dog from './dog';
 
-export default new Vuex.Store({
+export default createStore({
   modules: {
     dog,
   }

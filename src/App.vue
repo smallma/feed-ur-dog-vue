@@ -6,14 +6,12 @@
 </template>
 
 <script>
-import router from './routers/index'
-import store from './store';
 
 
 export default {
   name: 'App',
-  store,
-  router
+
+
 }
 </script>
 

@@ -1,24 +1,31 @@
-import Vue from 'vue'
-import VueI18n from 'vue-i18n'
+import { reactive } from 'vue'
+import {
+  compile,
+  createCoreContext,
+  fallbackWithLocaleChain,
+  registerMessageCompiler,
+  resolveValue,
+  translate
+} from '@intlify/core-base'
+import TW from './tw.yml'
+import EN from './en.yml'
 
-import TW from 'js-yaml-loader!./tw.yml';
-import EN from 'js-yaml-loader!./en.yml';
+registerMessageCompiler(compile)
 
-Vue.use(VueI18n);
-
-const messages = {
-  tw: {
-    message: TW
-  },
-  en: {
-    message: EN
-  }
-};
-
-const i18n = new VueI18n({
+const context = createCoreContext({
   locale: 'tw',
   fallbackLocale: 'tw',
-  messages,
+  messages: { tw: { message: TW }, en: { message: EN } },
+  localeFallbacker: fallbackWithLocaleChain,
+  messageResolver: resolveValue
 })
 
-export default i18n;
+const i18n = reactive({
+  locale: 'tw',
+  t(key) {
+    return translate(context, key, { locale: i18n.locale })
+  }
+})
+
+
+export default i18n

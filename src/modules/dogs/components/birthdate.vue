@@ -2,29 +2,28 @@
   <div class="control_item birthdate">
     <i class="item_icon fas fa-birthday-cake"></i>
     <p class="item_text">{{ $t("message.dog.birthday")}}</p>
-    <date-pick v-model="inputDate" ></date-pick>
+    <date-pick v-model:value="inputDate" value-type="format" format="YYYY-MM-DD" :clearable="false" />
   </div>
 </template>
 
 <script>
-  import Vue from 'vue';
   import { mapMutations } from 'vuex';
 
-  import DatePick from 'vue-date-pick';
-  import 'vue-date-pick/dist/vueDatePick.css';
+  import DatePick from 'vue-datepicker-next';
+  import 'vue-datepicker-next/index.css';
 
   export default {
     name: 'birthdate',
     components: {DatePick},
-    data () {
-      return {
-        inputDate: '2019-10-15'
-      };
-    },
-    watch: {
-      inputDate() {
-        console.log(this.inputDate);
-        this.setBirth(this.inputDate);
+    computed: {
+      inputDate: {
+        get() {
+          const [year, month, day] = this.$store.state.dog.birthdate.split('-');
+          return [year, month.padStart(2, '0'), day.padStart(2, '0')].join('-');
+        },
+        set(value) {
+          this.setBirth(value);
+        }
       }
     },
     methods: {

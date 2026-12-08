@@ -1,12 +1,10 @@
-import Vue from 'vue'
-import Router from 'vue-router'
+import { createRouter, createWebHashHistory } from 'vue-router'
 import Dogs from '@/modules/dogs/Dogs'
 import Bulldog from '@/modules/dogs/pages/Bulldog'
 import notFoundTemplate from '@/modules/dogs/components/notFoundTemplate'
 
-Vue.use(Router)
-
-export default new Router({
+const router = createRouter({
+  history: createWebHashHistory(),
   routes: [
     {
       path: '/',
@@ -16,20 +14,28 @@ export default new Router({
       path: '/dogs',
       name: 'Dogs',
       component: Dogs,
+      meta: { title: 'My Example App - Yay!' },
       children: [
         {
           path: 'bulldog',
-          component: Bulldog
+          component: Bulldog,
+          meta: { title: 'Feed Bulldog as fat as possible - Yay!' }
         },
         {
-          path: '*',
+          path: ':pathMatch(.*)*',
           component: notFoundTemplate
         }
       ]
     },
     {
-      path: '*',
+      path: '/:pathMatch(.*)*',
       component: notFoundTemplate
     }
   ]
 })
+
+router.afterEach((route) => {
+  document.title = route.meta.title || 'feed-ur-dog-vue'
+})
+
+export default router

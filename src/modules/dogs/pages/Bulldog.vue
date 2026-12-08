@@ -40,9 +40,6 @@
       info,
       calculation,
     },
-    metaInfo: {
-      title: 'Feed Bulldog as fat as possible',
-    },
     computed: {
       ...mapGetters('dog', [
           'getInfo'
